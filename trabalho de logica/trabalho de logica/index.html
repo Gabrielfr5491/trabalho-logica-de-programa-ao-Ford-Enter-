@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Desafio Lógica</title>
+</head>
+<body>
+
+<script>
+
+
+function pularLinha() {
+    document.write("<br><br>");
+}
+
+function mostrar(texto) {
+    document.write(texto);
+    pularLinha();
+}
+
+
+var distancia = parseFloat(prompt("Digite a distância (Km):"));
+
+
+var consumoMedio = parseFloat(prompt("Digite o consumo médio (Km/L):"));
+
+
+var consumoNecessario = distancia / consumoMedio;
+
+
+mostrar("Consumo necessário: " + consumoNecessario.toFixed(2) + " litros");
+
+
+
+
+var soma = 0;
+var menorPreco = Infinity;
+
+var quantidadePostos = parseInt(prompt("Quantos postos foram pesquisados?"));
+
+var soma = 0;
+var menorPreco = Infinity;
+
+while (true) {
+
+    if (!isNaN(quantidadePostos) && quantidadePostos > 0) {
+
+        for (var i = 1; i <= quantidadePostos; i++) {
+
+            var preco = parseFloat(prompt("Digite o preço do posto " + i + ":"));
+
+            if (isNaN(preco) || preco <= 0) {
+                alert("Preço inválido! Digite novamente.");
+                i--; 
+                continue; 
+            }
+
+            soma += preco;
+
+            if (preco < menorPreco) {
+                menorPreco = preco;
+            }
+        }
+
+        break; 
+    }
+
+    
+    quantidadePostos = parseInt(prompt("Digite uma quantidade válida de postos:"));
+}
+var media = soma / quantidadePostos;
+
+
+var gastoDiario = 2 * (consumoNecessario * menorPreco);
+
+
+mostrar("Menor preço: R$ " + menorPreco.toFixed(2));
+mostrar("Média dos preços: R$ " + media.toFixed(2));
+mostrar("Gasto diário: R$ " + gastoDiario.toFixed(2));
+
+</script>
+
+</body>
+</html>
