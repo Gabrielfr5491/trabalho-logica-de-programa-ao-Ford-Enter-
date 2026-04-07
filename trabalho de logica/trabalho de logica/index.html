@@ -2,81 +2,145 @@
 <html lang="pt-br">
 <head>
 <meta charset="UTF-8">
-<title>Desafio Lógica</title>
+<title>DESAFIO_LOGICA GABRIEL</title>
 </head>
 <body>
 
 <script>
 
-
+// pular linha
 function pularLinha() {
     document.write("<br><br>");
 }
 
+// mostrar resultado
 function mostrar(texto) {
     document.write(texto);
     pularLinha();
 }
 
+// validar número real 
+function lerNumero(mensagem) {
+    var valor;
 
-var distancia = parseFloat(prompt("Digite a distância (Km):"));
+    while (true) {
+        valor = prompt(mensagem);
 
-
-var consumoMedio = parseFloat(prompt("Digite o consumo médio (Km/L):"));
-
-
-var consumoNecessario = distancia / consumoMedio;
-
-
-mostrar("Consumo necessário: " + consumoNecessario.toFixed(2) + " litros");
-
-
-
-
-var soma = 0;
-var menorPreco = Infinity;
-
-var quantidadePostos = parseInt(prompt("Quantos postos foram pesquisados?"));
-
-var soma = 0;
-var menorPreco = Infinity;
-
-while (true) {
-
-    if (!isNaN(quantidadePostos) && quantidadePostos > 0) {
-
-        for (var i = 1; i <= quantidadePostos; i++) {
-
-            var preco = parseFloat(prompt("Digite o preço do posto " + i + ":"));
-
-            if (isNaN(preco) || preco <= 0) {
-                alert("Preço inválido! Digite novamente.");
-                i--; 
-                continue; 
-            }
-
-            soma += preco;
-
-            if (preco < menorPreco) {
-                menorPreco = preco;
-            }
+        if (valor === null) {
+            throw new Error("Cancelado");
         }
 
-        break; 
+        valor = valor.trim().replace(",", ".");
+
+        if (valor === "") continue;
+
+        //  Validaçao Real (utilizei regex(nao sei se pode))
+        if (!/^\d+(\.\d+)?$/.test(valor)) {
+            alert("Digite um número válido!");
+            continue;
+        }
+
+        valor = parseFloat(valor);
+
+        if (valor > 0) {
+            return valor;
+        }
+    }
+}
+
+// validar inteiro
+function lerInteiro(mensagem) {
+    var valor;
+
+    while (true) {
+        valor = prompt(mensagem);
+
+        if (valor === null) {
+            throw new Error("Cancelado");
+        }
+
+        valor = valor.trim();
+
+        if (valor === "") continue;
+
+        //  só número inteiro(utilizei regex(nao sei se pode))
+        if (!/^\d+$/.test(valor)) {
+            alert("Digite um número inteiro válido!");
+            continue;
+        }
+
+        valor = parseInt(valor);
+
+        if (valor > 0) {
+            return valor;
+        }
+    }
+}
+
+try {
+
+    // 1 e 2
+    var distancia = lerNumero("Digite a distância (Km):");
+    var consumoMedio = lerNumero("Digite o consumo médio (Km/L):");
+
+    // 3
+    var consumoNecessario = distancia / consumoMedio;
+
+    // 5
+    var quantidadePostos = lerInteiro("Quantos postos foram pesquisados?");
+
+    var soma = 0;
+    var menorPreco = Infinity;
+
+    // 6 e 7
+    for (var i = 1; i <= quantidadePostos; i++) {
+
+        var preco;
+
+        while (true) {
+            preco = prompt("Digite o preço do posto " + i + ":");
+
+            if (preco === null) {
+                throw new Error("Cancelado");
+            }
+
+            preco = preco.trim().replace(",", ".");
+
+            if (preco === "") continue;
+
+            // 🔥 VALIDAÇÃO REAL (resolve o 2f)
+            if (!/^\d+(\.\d+)?$/.test(preco)) {
+                alert("Digite um valor válido!");
+                continue;
+            }
+
+            preco = parseFloat(preco);
+
+            if (preco > 0) break;
+        }
+
+        soma += preco;
+
+        if (preco < menorPreco) {
+            menorPreco = preco;
+        }
     }
 
-    
-    quantidadePostos = parseInt(prompt("Digite uma quantidade válida de postos:"));
+    // 8
+    var media = soma / quantidadePostos;
+
+    // 9
+    var gastoDiario = 2 * (consumoNecessario * menorPreco);
+
+    // saída final
+    mostrar("Consumo necessário: " + consumoNecessario.toFixed(2) + " litros");
+    mostrar("Menor preço: R$ " + menorPreco.toFixed(2));
+    mostrar("Média dos preços: R$ " + media.toFixed(2));
+    mostrar("Gasto diário: R$ " + gastoDiario.toFixed(2));
+
+} catch (erro) {
+    document.write("Programa encerrado.");
 }
-var media = soma / quantidadePostos;
-
-
-var gastoDiario = 2 * (consumoNecessario * menorPreco);
-
-
-mostrar("Menor preço: R$ " + menorPreco.toFixed(2));
-mostrar("Média dos preços: R$ " + media.toFixed(2));
-mostrar("Gasto diário: R$ " + gastoDiario.toFixed(2));
 
 </script>
 
